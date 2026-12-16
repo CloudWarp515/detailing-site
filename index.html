@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX DETAILING — Студия детейлинга</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0d0d0f; color: #ffffff; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Шапка */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: rgba(13, 13, 15, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #222; }
+        .logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #fff; }
+        .logo span { color: #ff4d00; }
+        nav a { margin-left: 25px; font-size: 15px; color: #bbb; transition: 0.3s; }
+        nav a:hover { color: #ff4d00; }
+
+        /* Главный экран */
+        .hero { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; background: linear-gradient(to right, rgba(13,13,15,0.92), rgba(13,13,15,0.6)), url('https://unsplash.com') center/cover; }
+        .hero h1 { font-size: 48px; max-width: 650px; line-height: 1.15; margin-bottom: 20px; }
+        .hero p { font-size: 18px; color: #ccc; max-width: 520px; margin-bottom: 35px; }
+        .btn { display: inline-block; background: #ff4d00; color: #fff; padding: 15px 32px; font-size: 16px; font-weight: 600; border-radius: 6px; border: none; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #e04400; transform: translateY(-2px); }
+
+        /* Блок услуг */
+        .section { padding: 80px 8%; }
+        .section-title { font-size: 32px; margin-bottom: 40px; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: #16161a; padding: 30px; border-radius: 10px; border: 1px solid #25252b; transition: 0.3s; }
+        .card:hover { border-color: #ff4d00; transform: translateY(-5px); }
+        .card h3 { font-size: 20px; margin-bottom: 12px; }
+        .card p { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+        .price { font-size: 22px; font-weight: 700; color: #ff4d00; }
+
+        /* Преимущества */
+        .features { background: #121215; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; text-align: center; }
+        .feature-item h4 { font-size: 18px; margin-bottom: 8px; color: #ff4d00; }
+        .feature-item p { font-size: 14px; color: #bbb; }
+
+        /* Подвал */
+        footer { padding: 40px 8%; background: #09090a; text-align: center; border-top: 1px solid #222; color: #777; font-size: 14px; }
+
+        /* Всплывающее окно записи */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 200; }
+        .modal-content { background: #18181c; padding: 35px; border-radius: 12px; width: 90%; max-width: 400px; border: 1px solid #333; position: relative; }
+        .close { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #888; }
+        .modal input { width: 100%; padding: 12px; margin: 10px 0 18px; background: #0d0d0f; border: 1px solid #333; color: #fff; border-radius: 6px; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">APEX <span>DETAILING</span></div>
+        <nav>
+            <a href="#services">Услуги</a>
+            <a href="#about">О студии</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+<section class="hero">
+        <h1>Идеальный блеск и защита вашего автомобиля</h1>
+        <p>Профессиональная полировка, керамическое покрытие и глубокая химчистка салона с гарантией результата.</p>
+        <div>
+            <button class="btn" onclick="openModal()">Рассчитать стоимость</button>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <h2 class="section-title">Популярные услуги</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Полировка кузова</h3>
+                <p>Удаление царапин, паутинки и следов мойки. Возвращаем глубокий заводской цвет.</p>
+                <div class="price">от 12 000 ₽</div>
+            </div>
+            <div class="card">
+                <h3>Керамика 9H</h3>
+                <p>Защита лака от реагентов, выгорания и мелких сколов. Мощный гидрофобный эффект.</p>
+                <div class="price">от 18 000 ₽</div>
+            </div>
+            <div class="card">
+                <h3>Детейлинг-химчистка</h3>
+                <p>Бережная очистка кожи, алькантары и пластика паром и премиальной автохимией.</p>
+                <div class="price">от 8 500 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features" id="about">
+        <div class="feature-item">
+            <h4>Опыт 6+ лет</h4>
+            <p>Более 1200 довольных клиентов и премиальных авто</p>
+        </div>
+        <div class="feature-item">
+            <h4>Гарантия 1 год</h4>
+            <p>Официальная гарантия на защитные покрытия</p>
+        </div>
+        <div class="feature-item">
+            <h4>Охраняемый бокс</h4>
+            <p>Видеонаблюдение 24/7 и климат-контроль</p>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <p>APEX DETAILING • Ежедневно с 10:00 до 21:00 • +7 (999) 123-45-67</p>
+    </footer>
+
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 style="margin-bottom: 15px;">Запись в студию</h3>
+            <p style="font-size: 14px; color: #aaa; margin-bottom: 15px;">Оставьте контакты, и мастер перезвонит для точного расчёта.</p>
+            <input type="text" id="clientName" placeholder="Ваше имя">
+            <input type="tel" id="clientPhone" placeholder="+7 (_) _--">
+            <button class="btn" style="width: 100%;" onclick="submitForm()">Отправить заявку</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { document.getElementById('bookingModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('bookingModal').style.display = 'none'; }
+        function submitForm() {
+            const name = document.getElementById('clientName').value;
+            if (!name) { alert('Пожалуйста, введите ваше имя'); return; }
+            alert('Спасибо, ' + name + '! Ваша заявка принята (демо-режим для портфолио).');
+            closeModal();
+        }
+    </script>
+
+</body>
+</html>
